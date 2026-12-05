@@ -822,6 +822,7 @@ run;
 
 ods output "odds ratios"=ORCi;
 proc logistic data=finaloutput desc;
+class Profession_1 (ref="other officers");
 model final_resp=final_dust string_defect Profession_1;
 run;
 proc freq data=ORCi;
@@ -829,6 +830,7 @@ run;
 
 ods output "Odds Ratios"=ORCIII; 
 proc logistic data=finaloutput descending;
+class Profession_1 (ref="other officers") smok (ref="Non-smoker");
 model final_resp=Profession_1 final_dust string_defect smok Age_catty;
 run;
 
